@@ -13,10 +13,11 @@
             --zinc-gray: #6C6C6C;
             --zinc-peach: #F7E2DA;
             --zinc-peach-light: #FFEBDE;
+            --mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--zinc-peach);
             color: var(--zinc-dark);
             overflow: hidden;
@@ -28,476 +29,496 @@
             position: absolute;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            padding: 60px 80px;
+            padding: 52px 72px 60px;
             display: none;
             flex-direction: column;
             background: var(--zinc-peach);
         }
 
         .slide.active { display: flex; }
-
-        .slide.center {
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
+        .slide.center { justify-content: center; align-items: center; text-align: center; }
 
         .slide-number {
             position: absolute;
-            bottom: 30px; right: 40px;
-            font-size: 14px;
+            bottom: 28px; right: 40px;
+            font-size: 13px;
             color: var(--zinc-gray);
         }
 
-        .logo { position: absolute; top: 24px; left: 36px; }
+        .logo { position: absolute; top: 22px; left: 34px; }
 
-        h1 { font-size: 56px; font-weight: 700; margin-bottom: 20px; color: var(--zinc-dark); }
+        h1 { font-size: 52px; font-weight: 700; margin-bottom: 16px; color: var(--zinc-dark); }
         h1 span { color: var(--zinc-teal); }
 
-        h2 { font-size: 40px; font-weight: 600; margin-bottom: 32px; color: var(--zinc-dark); }
+        h2 { font-size: 32px; font-weight: 600; margin-bottom: 6px; color: var(--zinc-dark); }
         h2 span { color: var(--zinc-teal); }
 
-        h4 { font-size: 17px; font-weight: 600; margin-bottom: 10px; color: var(--zinc-dark); }
+        .subtitle { font-size: 22px; color: var(--zinc-gray); margin-top: 10px; }
 
-        p { font-size: 22px; line-height: 1.6; color: var(--zinc-gray); }
-        .subtitle { font-size: 26px; color: var(--zinc-gray); margin-top: 12px; }
-
-        .content-area {
-            flex: 1;
+        .table-meta {
             display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            padding-top: 10px;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 14px;
         }
 
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 10px; }
-        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin-top: 10px; }
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 22px 24px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
-
-        .card h4 { color: var(--zinc-teal); margin-bottom: 12px; font-size: 16px; }
-
-        .card ul { list-style: none; padding: 0; }
-        .card li {
-            padding: 7px 0;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 14px;
-            color: var(--zinc-gray);
-            line-height: 1.4;
-        }
-        .card li:last-child { border-bottom: none; }
-
-        .card .table-name {
-            font-family: 'SF Mono', 'Fira Code', monospace;
-            font-size: 20px;
+        .table-name-heading {
+            font-family: var(--mono);
+            font-size: 28px;
             font-weight: 700;
             color: var(--zinc-dark);
-            margin-bottom: 8px;
-            display: block;
         }
 
-        .card .desc {
-            font-size: 14px;
+        .table-desc {
+            font-size: 15px;
             color: var(--zinc-gray);
-            margin-bottom: 14px;
-            line-height: 1.5;
         }
-
-        .highlight-box {
-            background: white;
-            border-left: 4px solid var(--zinc-teal);
-            padding: 20px 24px;
-            margin: 10px 0;
-            border-radius: 0 12px 12px 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
-
-        .highlight-box p { font-size: 17px; }
 
         .tag {
             display: inline-block;
             background: var(--zinc-teal);
             color: var(--zinc-dark);
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
             padding: 3px 9px;
             border-radius: 20px;
-            margin-bottom: 10px;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
+            white-space: nowrap;
         }
 
-        .tag.gray {
-            background: #e8e8e8;
-            color: var(--zinc-gray);
-        }
-
-        .flow {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin: 24px 0;
-        }
-
-        .flow-step {
-            background: white;
-            padding: 14px 22px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 15px;
-            color: var(--zinc-dark);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
-
-        .flow-arrow { color: var(--zinc-teal); font-size: 22px; font-weight: 700; }
-
-        table {
+        /* Schema table */
+        .schema-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 12px;
             background: white;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            flex: 1;
         }
 
-        th {
+        .schema-table thead th {
             background: var(--zinc-dark);
             color: white;
-            padding: 13px 18px;
+            padding: 11px 16px;
             text-align: left;
+            font-size: 11px;
             font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .schema-table thead th:first-child { width: 22%; }
+        .schema-table thead th:nth-child(2) { width: 14%; }
+        .schema-table thead th:nth-child(3) { width: 64%; }
+
+        .schema-table tbody tr:nth-child(even) td {
+            background: #fafafa;
+        }
+
+        .schema-table tbody td {
+            padding: 9px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            vertical-align: top;
+            line-height: 1.45;
+        }
+
+        .schema-table tbody tr:last-child td { border-bottom: none; }
+
+        .col-name {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--zinc-dark);
+        }
+
+        .col-pk {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--zinc-dark);
+        }
+
+        .col-pk::after {
+            content: ' 🔑';
+            font-size: 10px;
+        }
+
+        .col-fk::after {
+            content: ' →';
+            font-size: 11px;
+            color: var(--zinc-teal);
+            font-weight: 700;
+        }
+
+        .col-type {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: #888;
+            white-space: nowrap;
+        }
+
+        .col-def {
+            color: var(--zinc-gray);
             font-size: 13px;
         }
 
-        td {
+        /* Overview grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 6px;
+            flex: 1;
+        }
+
+        .overview-card {
+            background: white;
+            border-radius: 10px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+
+        .overview-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+
+        .overview-card .tname {
+            font-family: var(--mono);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--zinc-dark);
+            margin-bottom: 6px;
+        }
+
+        .overview-card .tdesc {
+            font-size: 13px;
+            color: var(--zinc-gray);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .overview-card .tcols {
+            font-size: 11px;
+            color: #aaa;
+            font-family: var(--mono);
+        }
+
+        /* Join slide */
+        .join-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+
+        .join-table thead th {
+            background: var(--zinc-dark);
+            color: white;
+            padding: 12px 18px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .join-table td {
             padding: 12px 18px;
             border-bottom: 1px solid #f0f0f0;
             font-size: 14px;
             color: var(--zinc-gray);
+            vertical-align: middle;
         }
 
-        td code {
-            font-family: 'SF Mono', 'Fira Code', monospace;
-            font-size: 13px;
+        .join-table tr:last-child td { border-bottom: none; }
+
+        .join-table td code {
+            font-family: var(--mono);
+            font-size: 12px;
             color: var(--zinc-dark);
-            background: #f5f5f5;
+            background: #f4f4f4;
             padding: 2px 6px;
             border-radius: 4px;
         }
 
-        tr:last-child td { border-bottom: none; }
-
         .nav-dots {
             position: absolute;
-            bottom: 30px; left: 50%;
+            bottom: 28px; left: 50%;
             transform: translateX(-50%);
-            display: flex; gap: 10px;
+            display: flex; gap: 8px;
         }
 
         .nav-dot {
-            width: 10px; height: 10px;
+            width: 8px; height: 8px;
             border-radius: 50%;
-            background: #ddd;
+            background: #ccc;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: background 0.2s;
         }
 
         .nav-dot.active { background: var(--zinc-teal); }
 
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
+        .content-area {
             flex: 1;
+            display: flex;
+            flex-direction: column;
         }
-
-        .col { display: flex; flex-direction: column; gap: 14px; }
     </style>
 </head>
 <body>
 <div class="presentation">
 
-    <!-- SLIDE 1: Title -->
+    <!-- ─── SLIDE 1: Title ─── -->
     <div class="slide active center">
         <h1>Dreamdata <span>Schema</span></h1>
-        <p class="subtitle">6-table warehouse export — what we get and how to use it</p>
-        <div class="logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37">
-                <defs><linearGradient id="zg1" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs>
-                <rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/>
-                <path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/>
-                <polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/>
-                <path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/>
-                <rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/>
-                <path fill="url(#zg1)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/>
-                <polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/>
-            </svg>
-        </div>
-        <div class="slide-number">1 / 7</div>
+        <p class="subtitle">6-table warehouse export — columns, types &amp; definitions</p>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg1" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg1)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg></div>
+        <div class="slide-number">1 / 9</div>
     </div>
 
-    <!-- SLIDE 2: How data gets here -->
+    <!-- ─── SLIDE 2: Overview ─── -->
     <div class="slide">
-        <h2>How data <span>gets here</span></h2>
-        <div class="content-area">
-            <div class="highlight-box" style="margin-bottom: 18px;">
-                <p style="font-size:16px; font-weight:600; color: var(--zinc-dark); margin-bottom:6px;">Warehouse-first. No meaningful REST API.</p>
-                <p style="font-size:15px;">Dreamdata exports via native warehouse sync only — there is no pull API for data extraction. No Airbyte connector exists (confirmed Mar 2026).</p>
+        <div class="table-meta" style="margin-bottom:16px;">
+            <h2>Schema <span>overview</span></h2>
+            <span class="tag">6 tables</span>
+        </div>
+        <div class="overview-grid">
+            <div class="overview-card">
+                <div class="tname">attribution</div>
+                <div class="tdesc">Attribution model results — credit & revenue by channel per deal</div>
+                <div class="tcols">8 columns · revenue intelligence</div>
             </div>
-            <div class="flow">
-                <div class="flow-step">Dreamdata</div>
-                <div class="flow-arrow">→</div>
-                <div class="flow-step">Native Sync</div>
-                <div class="flow-arrow">→</div>
-                <div class="flow-step">BigQuery / Snowflake / S3 / Azure</div>
+            <div class="overview-card">
+                <div class="tname">companies</div>
+                <div class="tdesc">Account-level records mirrored from CRM. Primary dimension table</div>
+                <div class="tcols">9 columns · CRM mirror</div>
             </div>
-            <div class="grid-2" style="margin-top: 16px;">
-                <div class="card">
-                    <h4>Supported destinations</h4>
-                    <ul>
-                        <li>BigQuery</li>
-                        <li>Snowflake</li>
-                        <li>AWS S3</li>
-                        <li>Azure Storage</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h4>Plan notes</h4>
-                    <ul>
-                        <li>Core warehouse export on standard plans</li>
-                        <li>Azure + some add-ons need Business / Enterprise</li>
-                        <li>License ownership: Becky Daniels (Marketing)</li>
-                        <li>Developer docs = ingestion only, not extraction</li>
-                    </ul>
-                </div>
+            <div class="overview-card">
+                <div class="tname">contacts</div>
+                <div class="tdesc">Person-level records linked to company accounts</div>
+                <div class="tcols">7 columns · CRM mirror</div>
+            </div>
+            <div class="overview-card">
+                <div class="tname">events</div>
+                <div class="tdesc">Every tracked activity — web, email, product, marketing touchpoints</div>
+                <div class="tcols">10 columns · activity log</div>
+            </div>
+            <div class="overview-card">
+                <div class="tname">spend</div>
+                <div class="tdesc">Ad cost data by channel, campaign & date from connected ad platforms</div>
+                <div class="tcols">8 columns · paid media</div>
+            </div>
+            <div class="overview-card">
+                <div class="tname">stages</div>
+                <div class="tdesc">Funnel milestone transitions per account — entry & exit timestamps</div>
+                <div class="tcols">6 columns · pipeline</div>
             </div>
         </div>
-        <div class="logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg2" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg2)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg>
-        </div>
-        <div class="slide-number">2 / 7</div>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg2" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg2)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg></div>
+        <div class="slide-number">2 / 9</div>
     </div>
 
-    <!-- SLIDE 3: Schema overview (all 6 tables) -->
+    <!-- ─── SLIDE 3: attribution ─── -->
     <div class="slide">
-        <h2>The <span>6 tables</span></h2>
+        <div class="table-meta">
+            <span class="table-name-heading">attribution</span>
+            <span class="tag">Revenue intelligence</span>
+            <span class="table-desc">How Dreamdata distributes credit across marketing touchpoints for each closed deal</span>
+        </div>
         <div class="content-area">
-            <div class="grid-3">
-                <div class="card">
-                    <span class="table-name">attribution</span>
-                    <p class="desc">Attribution model results and channel credit weights</p>
-                    <span class="tag">Revenue intelligence</span>
-                </div>
-                <div class="card">
-                    <span class="table-name">companies</span>
-                    <p class="desc">Account-level records — firmographics and identifiers</p>
-                    <span class="tag">CRM mirror</span>
-                </div>
-                <div class="card">
-                    <span class="table-name">contacts</span>
-                    <p class="desc">Person-level records linked to company accounts</p>
-                    <span class="tag">CRM mirror</span>
-                </div>
-                <div class="card">
-                    <span class="table-name">events</span>
-                    <p class="desc">All tracked activities — web, product, marketing touchpoints</p>
-                    <span class="tag">Activity log</span>
-                </div>
-                <div class="card">
-                    <span class="table-name">spend</span>
-                    <p class="desc">Ad cost data by channel, campaign, and date</p>
-                    <span class="tag">Paid media</span>
-                </div>
-                <div class="card">
-                    <span class="table-name">stages</span>
-                    <p class="desc">Funnel milestone transitions per account/contact</p>
-                    <span class="tag">Pipeline</span>
-                </div>
-            </div>
+            <table class="schema-table">
+                <thead><tr><th>Column</th><th>Type</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="col-name col-fk">account_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Foreign key to <code style="font-family:monospace;font-size:11px;background:#f4f4f4;padding:1px 5px;border-radius:3px;">companies.company_id</code>. The account that closed the deal receiving credit.</td></tr>
+                    <tr><td><span class="col-name col-fk">deal_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">The deal or opportunity this attribution record belongs to. Links to CRM deal ID.</td></tr>
+                    <tr><td><span class="col-name">channel</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Marketing channel assigned credit (e.g. Paid Search, Organic, Email, Direct).</td></tr>
+                    <tr><td><span class="col-name">campaign</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Campaign name associated with the touchpoint. Null if channel-level only.</td></tr>
+                    <tr><td><span class="col-name">model</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Attribution model applied (e.g. linear, first_touch, last_touch, time_decay).</td></tr>
+                    <tr><td><span class="col-name">credit</span></td><td><span class="col-type">FLOAT</span></td><td class="col-def">Fractional credit weight assigned to this touchpoint. Values sum to 1.0 per deal per model.</td></tr>
+                    <tr><td><span class="col-name">revenue</span></td><td><span class="col-type">FLOAT</span></td><td class="col-def">Revenue value attributed to this touchpoint (credit × deal value). Account currency.</td></tr>
+                    <tr><td><span class="col-name">touchpoint_date</span></td><td><span class="col-type">DATE</span></td><td class="col-def">Date the marketing touchpoint occurred.</td></tr>
+                </tbody>
+            </table>
         </div>
-        <div class="logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg3" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg3)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg>
-        </div>
-        <div class="slide-number">3 / 7</div>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg3" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg3)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg></div>
+        <div class="slide-number">3 / 9</div>
     </div>
 
-    <!-- SLIDE 4: attribution + companies -->
+    <!-- ─── SLIDE 4: companies ─── -->
     <div class="slide">
-        <h2><span>attribution</span> &amp; companies</h2>
+        <div class="table-meta">
+            <span class="table-name-heading">companies</span>
+            <span class="tag">CRM mirror</span>
+            <span class="table-desc">Account-level records. Primary dimension table — everything joins back here via company_id</span>
+        </div>
         <div class="content-area">
-            <div class="two-col">
-                <div class="col">
-                    <div class="card">
-                        <span class="tag">Revenue intelligence</span>
-                        <h4 style="margin-top:8px;">attribution</h4>
-                        <p style="font-size:14px; margin-bottom:12px;">The core output table — how Dreamdata distributes credit across marketing touchpoints for each closed deal.</p>
-                        <ul>
-                            <li><code>account_id</code> — links to companies</li>
-                            <li><code>channel</code> — e.g. Paid Search, Organic</li>
-                            <li><code>model</code> — attribution model used</li>
-                            <li><code>credit</code> — fractional credit (0–1)</li>
-                            <li><code>revenue</code> — attributed revenue value</li>
-                            <li><code>touchpoint_date</code> — when the touch occurred</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card">
-                        <span class="tag">CRM mirror</span>
-                        <h4 style="margin-top:8px;">companies</h4>
-                        <p style="font-size:14px; margin-bottom:12px;">Account-level records synced from your CRM. Primary dimension table for joins.</p>
-                        <ul>
-                            <li><code>company_id</code> — Dreamdata internal ID</li>
-                            <li><code>domain</code> — company domain</li>
-                            <li><code>name</code> — company name</li>
-                            <li><code>crm_id</code> — HubSpot / Salesforce ID</li>
-                            <li><code>industry</code>, <code>country</code></li>
-                            <li><code>stage</code> — current lifecycle stage</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            <table class="schema-table">
+                <thead><tr><th>Column</th><th>Type</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="col-name col-pk">company_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Dreamdata internal account identifier. Primary key. Used to join all other tables.</td></tr>
+                    <tr><td><span class="col-name">domain</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Company website domain (e.g. acme.com). Used for identity resolution across sources.</td></tr>
+                    <tr><td><span class="col-name">name</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Company display name as stored in CRM.</td></tr>
+                    <tr><td><span class="col-name">crm_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Source CRM record ID (HubSpot company ID or Salesforce account ID). Use to join back to warehouse CRM tables.</td></tr>
+                    <tr><td><span class="col-name">industry</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Industry classification from CRM (free-text or picklist value).</td></tr>
+                    <tr><td><span class="col-name">country</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Country code (ISO 3166-1 alpha-2, e.g. GB, US).</td></tr>
+                    <tr><td><span class="col-name">stage</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Current lifecycle stage at time of last sync (e.g. Lead, MQL, Customer). Point-in-time — use stages table for history.</td></tr>
+                    <tr><td><span class="col-name">created_at</span></td><td><span class="col-type">TIMESTAMP</span></td><td class="col-def">Timestamp when the company record was first created in Dreamdata.</td></tr>
+                    <tr><td><span class="col-name">updated_at</span></td><td><span class="col-type">TIMESTAMP</span></td><td class="col-def">Timestamp of last sync from source CRM.</td></tr>
+                </tbody>
+            </table>
         </div>
-        <div class="logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg4" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg4)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg>
-        </div>
-        <div class="slide-number">4 / 7</div>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg4" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg4)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg></div>
+        <div class="slide-number">4 / 9</div>
     </div>
 
-    <!-- SLIDE 5: contacts + events -->
+    <!-- ─── SLIDE 5: contacts ─── -->
     <div class="slide">
-        <h2><span>contacts</span> &amp; events</h2>
+        <div class="table-meta">
+            <span class="table-name-heading">contacts</span>
+            <span class="tag">CRM mirror</span>
+            <span class="table-desc">Person-level records, linked to accounts via company_id</span>
+        </div>
         <div class="content-area">
-            <div class="two-col">
-                <div class="col">
-                    <div class="card">
-                        <span class="tag">CRM mirror</span>
-                        <h4 style="margin-top:8px;">contacts</h4>
-                        <p style="font-size:14px; margin-bottom:12px;">Person-level records, linked to accounts. Useful for contact-level journey analysis.</p>
-                        <ul>
-                            <li><code>contact_id</code> — Dreamdata internal ID</li>
-                            <li><code>company_id</code> — FK to companies</li>
-                            <li><code>email</code></li>
-                            <li><code>crm_id</code> — HubSpot contact ID</li>
-                            <li><code>job_title</code>, <code>country</code></li>
-                            <li><code>created_at</code></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card">
-                        <span class="tag">Activity log</span>
-                        <h4 style="margin-top:8px;">events</h4>
-                        <p style="font-size:14px; margin-bottom:12px;">Every tracked activity — the highest-volume table. Web visits, form fills, email clicks, product events.</p>
-                        <ul>
-                            <li><code>event_id</code></li>
-                            <li><code>contact_id</code>, <code>company_id</code></li>
-                            <li><code>event_type</code> — e.g. pageview, form_submit</li>
-                            <li><code>channel</code>, <code>source</code>, <code>medium</code></li>
-                            <li><code>timestamp</code></li>
-                            <li><code>properties</code> — JSON blob of metadata</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            <table class="schema-table">
+                <thead><tr><th>Column</th><th>Type</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="col-name col-pk">contact_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Dreamdata internal contact identifier. Primary key.</td></tr>
+                    <tr><td><span class="col-name col-fk">company_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Foreign key to <code style="font-family:monospace;font-size:11px;background:#f4f4f4;padding:1px 5px;border-radius:3px;">companies.company_id</code>. The account this contact belongs to.</td></tr>
+                    <tr><td><span class="col-name">email</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Contact's email address. Used as the primary identity key for cross-channel stitching.</td></tr>
+                    <tr><td><span class="col-name">crm_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Source CRM contact record ID (HubSpot contact ID or Salesforce contact/lead ID).</td></tr>
+                    <tr><td><span class="col-name">job_title</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Job title as stored in CRM. Free-text — not normalised.</td></tr>
+                    <tr><td><span class="col-name">country</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Country of the contact (ISO 3166-1 alpha-2).</td></tr>
+                    <tr><td><span class="col-name">created_at</span></td><td><span class="col-type">TIMESTAMP</span></td><td class="col-def">Timestamp when the contact record was first created in Dreamdata.</td></tr>
+                </tbody>
+            </table>
         </div>
-        <div class="logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg5" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg5)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg>
-        </div>
-        <div class="slide-number">5 / 7</div>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg5" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg5)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg></div>
+        <div class="slide-number">5 / 9</div>
     </div>
 
-    <!-- SLIDE 6: spend + stages -->
+    <!-- ─── SLIDE 6: events ─── -->
     <div class="slide">
-        <h2><span>spend</span> &amp; stages</h2>
+        <div class="table-meta">
+            <span class="table-name-heading">events</span>
+            <span class="tag">Activity log</span>
+            <span class="table-desc">Highest-volume table — every tracked touchpoint across web, product, email &amp; ads</span>
+        </div>
         <div class="content-area">
-            <div class="two-col">
-                <div class="col">
-                    <div class="card">
-                        <span class="tag">Paid media</span>
-                        <h4 style="margin-top:8px;">spend</h4>
-                        <p style="font-size:14px; margin-bottom:12px;">Ad cost data pulled from connected ad platforms (Google, LinkedIn, Meta etc.). Used to calculate CAC and ROAS.</p>
-                        <ul>
-                            <li><code>date</code></li>
-                            <li><code>channel</code> — ad platform</li>
-                            <li><code>campaign</code>, <code>ad_group</code></li>
-                            <li><code>cost</code> — spend in account currency</li>
-                            <li><code>impressions</code>, <code>clicks</code></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card">
-                        <span class="tag">Pipeline</span>
-                        <h4 style="margin-top:8px;">stages</h4>
-                        <p style="font-size:14px; margin-bottom:12px;">Records every funnel milestone transition per account. Use to calculate time-in-stage and conversion rates.</p>
-                        <ul>
-                            <li><code>stage_id</code></li>
-                            <li><code>company_id</code> — FK to companies</li>
-                            <li><code>stage_name</code> — e.g. MQL, SQL, Closed Won</li>
-                            <li><code>entered_at</code></li>
-                            <li><code>exited_at</code> — null if current stage</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            <table class="schema-table">
+                <thead><tr><th>Column</th><th>Type</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="col-name col-pk">event_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Unique identifier for this event. Primary key.</td></tr>
+                    <tr><td><span class="col-name col-fk">contact_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">FK to <code style="font-family:monospace;font-size:11px;background:#f4f4f4;padding:1px 5px;border-radius:3px;">contacts.contact_id</code>. Null if event is anonymous (not yet resolved to a person).</td></tr>
+                    <tr><td><span class="col-name col-fk">company_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">FK to <code style="font-family:monospace;font-size:11px;background:#f4f4f4;padding:1px 5px;border-radius:3px;">companies.company_id</code>. Null if company not yet resolved.</td></tr>
+                    <tr><td><span class="col-name">event_type</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Category of activity (e.g. pageview, form_submit, email_click, ad_click, demo_booked).</td></tr>
+                    <tr><td><span class="col-name">channel</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Marketing channel the event originated from (e.g. Paid Search, Organic, Email).</td></tr>
+                    <tr><td><span class="col-name">source</span></td><td><span class="col-type">STRING</span></td><td class="col-def">UTM source value from the session that generated this event.</td></tr>
+                    <tr><td><span class="col-name">medium</span></td><td><span class="col-type">STRING</span></td><td class="col-def">UTM medium value (e.g. cpc, email, organic).</td></tr>
+                    <tr><td><span class="col-name">campaign</span></td><td><span class="col-type">STRING</span></td><td class="col-def">UTM campaign or ad campaign name.</td></tr>
+                    <tr><td><span class="col-name">timestamp</span></td><td><span class="col-type">TIMESTAMP</span></td><td class="col-def">UTC timestamp when the event occurred.</td></tr>
+                    <tr><td><span class="col-name">properties</span></td><td><span class="col-type">JSON</span></td><td class="col-def">Flexible key-value metadata specific to the event_type (e.g. page URL, form name, product feature).</td></tr>
+                </tbody>
+            </table>
         </div>
-        <div class="logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg6" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg6)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg>
-        </div>
-        <div class="slide-number">6 / 7</div>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg6" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg6)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg></div>
+        <div class="slide-number">6 / 9</div>
     </div>
 
-    <!-- SLIDE 7: Key join pattern + integration notes -->
+    <!-- ─── SLIDE 7: spend ─── -->
     <div class="slide">
-        <h2>Joining the <span>schema</span></h2>
+        <div class="table-meta">
+            <span class="table-name-heading">spend</span>
+            <span class="tag">Paid media</span>
+            <span class="table-desc">Ad cost data pulled from connected ad platforms — join to attribution on channel &amp; date for ROAS</span>
+        </div>
         <div class="content-area">
-            <div class="highlight-box" style="margin-bottom: 16px;">
-                <p style="font-size:15px;"><strong>Primary key:</strong> <code style="font-family: monospace; background:#f5f5f5; padding:2px 6px; border-radius:4px;">company_id</code> is the spine — attribution, events, contacts, and stages all join back to <strong>companies</strong>.</p>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Use case</th>
-                        <th>Tables to join</th>
-                        <th>Key field</th>
-                    </tr>
-                </thead>
+            <table class="schema-table">
+                <thead><tr><th>Column</th><th>Type</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="col-name">date</span></td><td><span class="col-type">DATE</span></td><td class="col-def">Date the spend was incurred. Granularity is daily.</td></tr>
+                    <tr><td><span class="col-name">channel</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Advertising platform (e.g. Google Ads, LinkedIn Ads, Meta Ads). Matches channel values in attribution.</td></tr>
+                    <tr><td><span class="col-name">campaign</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Campaign name as defined in the ad platform.</td></tr>
+                    <tr><td><span class="col-name">ad_group</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Ad group or ad set name within the campaign. Null if platform does not support this granularity.</td></tr>
+                    <tr><td><span class="col-name">cost</span></td><td><span class="col-type">FLOAT</span></td><td class="col-def">Total spend for this date/channel/campaign combination. In account currency.</td></tr>
+                    <tr><td><span class="col-name">currency</span></td><td><span class="col-type">STRING</span></td><td class="col-def">ISO 4217 currency code for the cost value (e.g. GBP, USD).</td></tr>
+                    <tr><td><span class="col-name">impressions</span></td><td><span class="col-type">INTEGER</span></td><td class="col-def">Number of ad impressions served on this date.</td></tr>
+                    <tr><td><span class="col-name">clicks</span></td><td><span class="col-type">INTEGER</span></td><td class="col-def">Number of clicks generated from this date/campaign combination.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg7" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg7)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg></div>
+        <div class="slide-number">7 / 9</div>
+    </div>
+
+    <!-- ─── SLIDE 8: stages ─── -->
+    <div class="slide">
+        <div class="table-meta">
+            <span class="table-name-heading">stages</span>
+            <span class="tag">Pipeline</span>
+            <span class="table-desc">One row per stage transition per account — use to calculate time-in-stage and funnel conversion rates</span>
+        </div>
+        <div class="content-area">
+            <table class="schema-table">
+                <thead><tr><th>Column</th><th>Type</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="col-name col-pk">stage_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Unique identifier for this stage transition record. Primary key.</td></tr>
+                    <tr><td><span class="col-name col-fk">company_id</span></td><td><span class="col-type">STRING</span></td><td class="col-def">FK to <code style="font-family:monospace;font-size:11px;background:#f4f4f4;padding:1px 5px;border-radius:3px;">companies.company_id</code>. The account moving through the funnel.</td></tr>
+                    <tr><td><span class="col-name">stage_name</span></td><td><span class="col-type">STRING</span></td><td class="col-def">Funnel stage label (e.g. Lead, MQL, SQL, Opportunity, Closed Won, Churned). Values match your CRM pipeline.</td></tr>
+                    <tr><td><span class="col-name">entered_at</span></td><td><span class="col-type">TIMESTAMP</span></td><td class="col-def">UTC timestamp when the account entered this stage.</td></tr>
+                    <tr><td><span class="col-name">exited_at</span></td><td><span class="col-type">TIMESTAMP</span></td><td class="col-def">UTC timestamp when the account left this stage. Null if this is the account's current stage.</td></tr>
+                    <tr><td><span class="col-name">duration_days</span></td><td><span class="col-type">INTEGER</span></td><td class="col-def">Days spent in this stage (exited_at − entered_at). Null while account is still in the stage.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg8" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg8)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg></div>
+        <div class="slide-number">8 / 9</div>
+    </div>
+
+    <!-- ─── SLIDE 9: Join patterns ─── -->
+    <div class="slide">
+        <div class="table-meta" style="margin-bottom:16px;">
+            <h2>Key <span>join patterns</span></h2>
+            <span class="table-desc" style="font-size:14px; margin-left:4px;">company_id is the spine — attribution, events, contacts &amp; stages all join to companies</span>
+        </div>
+        <div class="content-area">
+            <table class="join-table">
+                <thead><tr><th>Use case</th><th>Tables</th><th>Join key</th></tr></thead>
                 <tbody>
                     <tr>
-                        <td>Channel ROI</td>
+                        <td><strong>Channel ROI / ROAS</strong></td>
                         <td><code>attribution</code> + <code>spend</code></td>
-                        <td><code>channel</code>, <code>date</code></td>
+                        <td><code>channel</code>, <code>date</code> / <code>touchpoint_date</code></td>
                     </tr>
                     <tr>
-                        <td>Account journey</td>
+                        <td><strong>Full account journey</strong></td>
                         <td><code>companies</code> + <code>events</code> + <code>stages</code></td>
                         <td><code>company_id</code></td>
                     </tr>
                     <tr>
-                        <td>Contact-level attribution</td>
-                        <td><code>contacts</code> + <code>attribution</code></td>
-                        <td><code>contact_id</code> / <code>company_id</code></td>
+                        <td><strong>Contact-level attribution</strong></td>
+                        <td><code>contacts</code> + <code>events</code> + <code>attribution</code></td>
+                        <td><code>contact_id</code> → <code>company_id</code></td>
                     </tr>
                     <tr>
-                        <td>Funnel velocity</td>
+                        <td><strong>Funnel velocity / time-in-stage</strong></td>
                         <td><code>stages</code></td>
                         <td><code>entered_at</code>, <code>exited_at</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CRM enrichment</strong></td>
+                        <td><code>companies</code> / <code>contacts</code> → warehouse CRM tables</td>
+                        <td><code>crm_id</code></td>
                     </tr>
                 </tbody>
             </table>
         </div>
-        <div class="logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg7" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg7)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg>
-        </div>
-        <div class="slide-number">7 / 7</div>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg9" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg9)" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg></div>
+        <div class="slide-number">9 / 9</div>
     </div>
 
     <!-- Nav dots -->
@@ -509,30 +530,30 @@
         <div class="nav-dot" data-slide="4"></div>
         <div class="nav-dot" data-slide="5"></div>
         <div class="nav-dot" data-slide="6"></div>
+        <div class="nav-dot" data-slide="7"></div>
+        <div class="nav-dot" data-slide="8"></div>
     </div>
 </div>
 
 <script>
     const slides = document.querySelectorAll('.slide');
     const dots = document.querySelectorAll('.nav-dot');
-    let currentSlide = 0;
+    let current = 0;
 
-    function showSlide(n) {
-        slides[currentSlide].classList.remove('active');
-        dots[currentSlide].classList.remove('active');
-        currentSlide = (n + slides.length) % slides.length;
-        slides[currentSlide].classList.add('active');
-        dots[currentSlide].classList.add('active');
+    function show(n) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
     }
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === ' ') showSlide(currentSlide + 1);
-        if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === ' ') show(current + 1);
+        if (e.key === 'ArrowLeft') show(current - 1);
     });
 
-    dots.forEach(dot => {
-        dot.addEventListener('click', () => showSlide(parseInt(dot.dataset.slide)));
-    });
+    dots.forEach(d => d.addEventListener('click', () => show(parseInt(d.dataset.slide))));
 </script>
 </body>
 </html>
